@@ -68,13 +68,15 @@
       </div>`;
   }
 
-  function htmlFinal() {
-    const ps = (C.finalTexto || []).map((p) => `<p>${esc(p)}</p>`).join("");
-    return `<div class="miolo final">
-        <h2>${esc(C.finalTitulo || "")}</h2>
+  function htmlFinal(pg, ultima) {
+    const ps = (pg.texto || []).map((p) => `<p>${esc(p)}</p>`).join("");
+    const grito = pg.grito ? `<div class="grito">${esc(pg.grito)}</div>` : "";
+    const coracao = ultima ? `<div class="coracao">${SVG_CORACAO}</div>` : "";
+    return `<div class="miolo final${ultima ? " ultima" : ""}">
+        <h2>${esc(pg.titulo || "")}</h2>
         ${ps}
-        <div class="coracao">${SVG_CORACAO}</div>
-        <div class="assin">${esc(C.finalAssinatura || "")}</div>
+        ${coracao}
+        ${grito}
       </div>`;
   }
 
@@ -93,8 +95,9 @@
   for (let i = 0, p = 0; i < fotos.length; i += FOTOS_POR_PAG, p++) {
     resto.push({ tipo: "pagina", html: htmlFotos(fotos.slice(i, i + FOTOS_POR_PAG), p) });
   }
-  resto.push({ tipo: "pagina", html: htmlFinal() });
-  if (resto.length % 2 === 0) resto.splice(resto.length - 1, 0, { tipo: "pagina", html: htmlDecor() });
+  const finais = C.finalPaginas || [];
+  if ((resto.length + finais.length) % 2 === 0) resto.push({ tipo: "pagina", html: htmlDecor() });
+  finais.forEach((pg, i) => resto.push({ tipo: "pagina", html: htmlFinal(pg, i === finais.length - 1) }));
   lados.push(...resto);
 
   lados.push({ tipo: "guarda", html: "", cls: "guarda" });

@@ -383,6 +383,26 @@ body {
   animation: pulsar 1.6s ease-in-out infinite;
 }
 .final .assin { margin-top: 2%; text-align: center; }
+.final p { font-size: calc(var(--pw) * .043); margin-bottom: 3.4%; }
+.final p:first-of-type { font-weight: 500; }
+.final.ultima p:nth-of-type(-n+2) { font-weight: 600; font-style: normal; color: var(--vinho); }
+.final.ultima .coracao { width: calc(var(--pw) * .11); margin: 3% auto 2%; }
+.grito {
+  font-family: "Caveat", cursive;
+  font-weight: 600;
+  font-size: calc(var(--pw) * .062);
+  line-height: 1.1;
+  text-align: center;
+  color: #b3263f;
+  overflow-wrap: anywhere;
+  transform: rotate(-2deg);
+  animation: gritar 2.2s ease-in-out infinite;
+  text-shadow: 0 1px 0 rgba(255,255,255,.6);
+}
+@keyframes gritar {
+  0%, 100% { transform: rotate(-2deg) scale(1); }
+  50%      { transform: rotate(-1deg) scale(1.04); }
+}
 @keyframes pulsar {
   0%, 100% { transform: scale(1); }
   15%      { transform: scale(1.14); }

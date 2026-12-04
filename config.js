@@ -18,14 +18,28 @@ window.LIVRO = {
   ],
   assinatura: "com todo o meu amor",
 
-  // Página final
-  finalTitulo: "Sempre que duvidar de nós…",
-  finalTexto: [
-    "lembre-se de todas essas fotos.",
-    "Elas são a prova de que o que a gente tem é de verdade.",
-    "E ainda tem muita página em branco pra gente preencher juntos."
+  // Páginas finais (cada item vira uma página)
+  finalPaginas: [
+    {
+      titulo: "Um livro sem fim",
+      texto: [
+        "Eu quero ter este link pro resto da vida. Sempre que a gente tirar fotos novas, eu vou colocar aqui.",
+        "Ele está na internet, então não se apaga: fica salvo para sempre.",
+        "Até o final dos nossos 80 anos juntos, eu quero que este livro fique tão grande, mas tão grande, que a gente não dê conta de ver todas as páginas.",
+        "E que ele fique guardado para os nossos filhos, netos, e assim vai."
+      ]
+    },
+    {
+      titulo: "Nunca se esqueça…",
+      texto: [
+        "Nunca se esqueça que eu amo você demais.",
+        "Nunca se esqueça que eu amo você mais que qualquer coisa.",
+        "Posso não ser perfeito e errar bastante com você, mas todas as vezes que eu errar, eu vou querer corrigir e aprender.",
+        "Isso não é algo tão grande, mas é algo feito de coração."
+      ],
+      grito: "EU TE AAAAAAAAMO BEEEEEEEEEEEEEEEEEMMMMMMM!!!!!!!"
+    }
   ],
-  finalAssinatura: "te amo, hoje e sempre",
 
   // Fotos: coloque os arquivos na pasta "fotos" e liste aqui, na ordem.
   // 8 fotos por página. Legenda é opcional: { src: "fotos/x.jpg", legenda: "praia ♥" }
