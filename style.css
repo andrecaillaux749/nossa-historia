@@ -516,6 +516,7 @@ body {
     0 0 0 7px rgba(217, 178, 106, .6),
     0 8px 20px rgba(0,0,0,.5);
 }
+.capa-foto.larga { width: 66%; aspect-ratio: 23 / 20; border-radius: 50%; }
 .capa-dica {
   position: absolute;
   bottom: 4.5%;
@@ -648,6 +649,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flutua, .sombra-livro, .final .coracao, .capa-dica { animation: none; }
+  .flutua, .sombra-livro, .final .coracao, .capa-foto.larga { width: 66%; aspect-ratio: 23 / 20; border-radius: 50%; }
+.capa-dica { animation: none; }
   :root { --virar: .01s; }
 }

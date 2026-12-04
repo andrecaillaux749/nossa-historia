@@ -4,7 +4,8 @@
 window.LIVRO = {
   // Capa
   titulo: "Nossa História",
-  fotoCapa: "fotos/foto-18.jpg", // foto do medalhão da capa
+  fotoCapa: "fotos/capa-infancia.jpg", // foto do medalhão da capa
+  capaLarga: true, // medalhão deitado (bom para montagem de 2 fotos)
   subtitulo: "um livro com algumas recordações nossas",
 
   // Data em que vocês começaram (AAAA-MM-DD). Deixe "" para esconder o contador.

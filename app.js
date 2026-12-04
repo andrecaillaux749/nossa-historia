@@ -21,7 +21,7 @@
 
   function htmlCapa() {
     const primeira = C.fotoCapa ? { src: C.fotoCapa } : fotos.find((f) => f.src || f.capa);
-    const capaFoto = primeira ? `<div class="capa-foto" style="background-image:url('${esc(primeira.src || primeira.capa)}')"></div>` : "";
+    const capaFoto = primeira ? `<div class="capa-foto${C.capaLarga ? " larga" : ""}" style="background-image:url('${esc(primeira.src || primeira.capa)}')"></div>` : "";
     return `<div class="capa-moldura">
         ${SVG_CANTO("c1")}${SVG_CANTO("c2")}${SVG_CANTO("c3")}${SVG_CANTO("c4")}
         <h2 class="capa-titulo">${esc(C.titulo || "Nossa História")}</h2>
