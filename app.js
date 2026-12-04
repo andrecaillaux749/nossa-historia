@@ -20,7 +20,7 @@
   const lightboxLista = [];
 
   function htmlCapa() {
-    const primeira = fotos.find((f) => f.src || f.capa);
+    const primeira = C.fotoCapa ? { src: C.fotoCapa } : fotos.find((f) => f.src || f.capa);
     const capaFoto = primeira ? `<div class="capa-foto" style="background-image:url('${esc(primeira.src || primeira.capa)}')"></div>` : "";
     return `<div class="capa-moldura">
         ${SVG_CANTO("c1")}${SVG_CANTO("c2")}${SVG_CANTO("c3")}${SVG_CANTO("c4")}
@@ -56,10 +56,11 @@
       const fita = ((i * 13 + idxPag * 5) % 9) - 4;
       if (f) {
         const n = lightboxLista.push(f) - 1;
+        const pos = f.pos ? ` style="background-position:${esc(f.pos)}"` : "";
         cels += `<figure class="polaroid" data-foto="${n}" style="--rot:${rot * 0.8}deg;--fita:${fita}deg">
             ${f.video
-              ? `<div class="foto video" ${f.capa ? `data-bg="${esc(f.capa)}"` : ""}>${f.capa ? "" : `<video src="${esc(f.video)}#t=0.5" muted playsinline preload="metadata"></video>`}<span class="play">${SVG_PLAY}</span></div>`
-              : `<div class="foto" data-bg="${esc(f.src)}"></div>`}
+              ? `<div class="foto video" ${f.capa ? `data-bg="${esc(f.capa)}"` : ""}${pos}>${f.capa ? "" : `<video src="${esc(f.video)}#t=0.5" muted playsinline preload="metadata"></video>`}<span class="play">${SVG_PLAY}</span></div>`
+              : `<div class="foto" data-bg="${esc(f.src)}"${pos}></div>`}
             <figcaption class="leg">${esc(f.legenda || "")}</figcaption>
           </figure>`;
       } else {
