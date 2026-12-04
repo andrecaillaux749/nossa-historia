@@ -15,7 +15,7 @@
   const SVG_CANTO = (c) => `<svg class="canto ${c}" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 56 V14 Q4 4 14 4 H56"/><path d="M10 50 V18 Q10 10 18 10 H50" opacity=".6"/><path d="M18 18 q10 2 12 12 q-10 -2 -12 -12z" fill="currentColor" opacity=".8"/><circle cx="4" cy="58" r="2" fill="currentColor"/><circle cx="58" cy="4" r="2" fill="currentColor"/></svg>`;
 
   /* ---------- Conteúdo das páginas ---------- */
-  const TITULOS = ["nossos momentos", "só nós dois", "meus favoritos", "do nosso jeito", "risadas", "pra sempre", "aventuras", "nós"];
+  const TITULOS = ["nossos momentos", "nós dois", "lembranças", "pedacinhos de nós", "do nosso jeito", "juntos", "você e eu", "memórias"];
 
   const lightboxLista = [];
 
