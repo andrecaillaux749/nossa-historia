@@ -2,7 +2,7 @@
   "use strict";
 
   const C = window.LIVRO || {};
-  const FOTOS_POR_PAG = 8;
+  const FOTOS_POR_PAG = 4;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 

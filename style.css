@@ -249,14 +249,15 @@ body {
   flex: 1;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: repeat(4, 1fr);
-  gap: 4.5% 7%;
+  grid-template-rows: repeat(2, 1fr);
+  gap: 7% 8%;
+  padding-top: 3%;
   min-height: 0;
 }
 .polaroid {
   position: relative;
   background: #fffdf8;
-  padding: 5% 5% 0;
+  padding: 6% 6% 0;
   display: flex;
   flex-direction: column;
   box-shadow: 0 2px 4px rgba(60, 30, 20, .18), 0 6px 14px rgba(60, 30, 20, .12);
@@ -287,7 +288,7 @@ body {
 .polaroid .play {
   position: absolute;
   left: 50%; top: 50%;
-  width: 30%; max-width: 46px;
+  width: 32%; max-width: 58px;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   display: grid; place-items: center;
@@ -301,9 +302,9 @@ body {
 .polaroid:hover .play { transform: translate(-50%, -50%) scale(1.12); }
 .polaroid .leg {
   font-family: "Caveat", cursive;
-  font-size: calc(var(--pw) * .03);
-  line-height: 1.5;
-  height: 1.5em;
+  font-size: calc(var(--pw) * .036);
+  line-height: 1.7;
+  height: 1.7em;
   text-align: center;
   color: #5b3a40;
   white-space: nowrap;
