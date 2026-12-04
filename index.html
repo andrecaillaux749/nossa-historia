@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Para você ♥</title>
+  <meta name="theme-color" content="#1a0812">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="ceu" aria-hidden="true"></canvas>
+  <div class="vinheta" aria-hidden="true"></div>
+
+  <header class="topo">
+    <p class="topo-pre">para a dona do meu coração</p>
+    <h1 class="topo-titulo">Eu te amo</h1>
+    <p class="topo-contador" id="contador" hidden></p>
+  </header>
+
+  <main class="palco" id="palco">
+    <div class="flutua" id="flutua">
+      <div class="livro" id="livro" aria-label="Livro de fotos"></div>
+      <div class="sombra-livro" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <nav class="controles" id="controles">
+    <button class="btn" id="btnAnt" aria-label="Página anterior">‹</button>
+    <span class="indicador" id="indicador">toque no livro para abrir</span>
+    <button class="btn" id="btnProx" aria-label="Próxima página">›</button>
+  </nav>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
+    <button class="lb-fechar" id="lbFechar" aria-label="Fechar">×</button>
+    <button class="lb-nav lb-ant" id="lbAnt" aria-label="Foto anterior">‹</button>
+    <figure class="lb-quadro" id="lbQuadro">
+      <img id="lbImg" alt="">
+      <figcaption id="lbLegenda"></figcaption>
+    </figure>
+    <button class="lb-nav lb-prox" id="lbProx" aria-label="Próxima foto">›</button>
+    <span class="lb-cont" id="lbCont"></span>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
