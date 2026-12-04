@@ -42,7 +42,8 @@ window.LIVRO = {
   ],
 
   // Fotos: coloque os arquivos na pasta "fotos" e liste aqui, na ordem.
-  // 8 fotos por página. Legenda é opcional: { src: "fotos/x.jpg", legenda: "praia ♥" }
+  // 8 itens por página. Legenda é opcional: { src: "fotos/x.jpg", legenda: "praia ♥" }
+  // Vídeo: { video: "videos/x.mp4", legenda: "...", capa: "fotos/x.jpg" }  (capa é opcional)
   fotos: [
     { src: "fotos/01.webp", legenda: "no carro, rindo de tudo" },
     { src: "fotos/02.webp", legenda: "noite boa é com você" },

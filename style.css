@@ -276,6 +276,29 @@ body {
   background: #ddd center 35%/cover no-repeat;
   filter: saturate(1.05) contrast(1.02);
 }
+.polaroid .foto.video { position: relative; background-color: #2a1a1e; overflow: hidden; }
+.polaroid .foto.video video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  pointer-events: none;
+}
+.polaroid .play {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 30%; max-width: 46px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .88);
+  color: var(--vinho);
+  box-shadow: 0 3px 10px rgba(0,0,0,.35);
+  transition: transform .3s ease;
+}
+.polaroid .play svg { width: 52%; margin-left: 8%; }
+.polaroid:hover .play { transform: translate(-50%, -50%) scale(1.12); }
 .polaroid .leg {
   font-family: "Caveat", cursive;
   font-size: calc(var(--pw) * .03);
@@ -576,7 +599,8 @@ body {
   max-width: 92vw;
 }
 .lightbox.aberto .lb-quadro { transform: scale(1) rotate(0deg); }
-.lb-quadro img {
+.lb-quadro video { background: #000; }
+.lb-quadro img, .lb-quadro video {
   display: block;
   max-width: calc(92vw - 28px);
   max-height: calc(86svh - 70px);

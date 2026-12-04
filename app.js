@@ -7,6 +7,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 
   const fotos = (C.fotos || []).map((f) => (typeof f === "string" ? { src: f, legenda: "" } : f));
+  const SVG_PLAY = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>`;
 
   /* ---------- SVGs ---------- */
   const SVG_CORACAO = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.4 2.2 4.5 6 4.1c2.2-.2 4.1 1 6 3.2 1.9-2.2 3.8-3.4 6-3.2 3.8.4 5.7 4.3 4 7.6C19.5 16.4 12 21 12 21z"/></svg>`;
@@ -19,7 +20,8 @@
   const lightboxLista = [];
 
   function htmlCapa() {
-    const capaFoto = fotos[0] ? `<div class="capa-foto" style="background-image:url('${esc(fotos[0].src)}')"></div>` : "";
+    const primeira = fotos.find((f) => f.src || f.capa);
+    const capaFoto = primeira ? `<div class="capa-foto" style="background-image:url('${esc(primeira.src || primeira.capa)}')"></div>` : "";
     return `<div class="capa-moldura">
         ${SVG_CANTO("c1")}${SVG_CANTO("c2")}${SVG_CANTO("c3")}${SVG_CANTO("c4")}
         <h2 class="capa-titulo">${esc(C.titulo || "Nossa História")}</h2>
@@ -55,7 +57,9 @@
       if (f) {
         const n = lightboxLista.push(f) - 1;
         cels += `<figure class="polaroid" data-foto="${n}" style="--rot:${rot * 0.8}deg;--fita:${fita}deg">
-            <div class="foto" data-bg="${esc(f.src)}"></div>
+            ${f.video
+              ? `<div class="foto video" ${f.capa ? `data-bg="${esc(f.capa)}"` : ""}>${f.capa ? "" : `<video src="${esc(f.video)}#t=0.5" muted playsinline preload="metadata"></video>`}<span class="play">${SVG_PLAY}</span></div>`
+              : `<div class="foto" data-bg="${esc(f.src)}"></div>`}
             <figcaption class="leg">${esc(f.legenda || "")}</figcaption>
           </figure>`;
       } else {
@@ -319,8 +323,20 @@
 
   function mostrarFoto(dir = 0) {
     const f = lightboxLista[lbIdx];
-    $("lbImg").src = f.src;
-    $("lbImg").alt = f.legenda || "Foto nossa";
+    const img = $("lbImg"), vid = $("lbVid");
+    vid.pause();
+    if (f.video) {
+      img.hidden = true; img.removeAttribute("src");
+      vid.hidden = false;
+      if (f.capa) vid.poster = f.capa; else vid.removeAttribute("poster");
+      vid.src = f.video;
+      vid.play().catch(() => {});
+    } else {
+      vid.hidden = true; vid.removeAttribute("src"); vid.load();
+      img.hidden = false;
+      img.src = f.src;
+      img.alt = f.legenda || "Foto nossa";
+    }
     $("lbLegenda").textContent = f.legenda || "♥";
     $("lbCont").textContent = `${lbIdx + 1} / ${lightboxLista.length}`;
     const q = $("lbQuadro");
@@ -336,6 +352,7 @@
     lb.setAttribute("aria-hidden", "false");
   }
   function fecharLightbox() {
+    $("lbVid").pause();
     lb.classList.remove("aberto");
     lb.setAttribute("aria-hidden", "true");
   }
