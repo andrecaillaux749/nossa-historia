@@ -25,7 +25,6 @@
         <h2 class="capa-titulo">${esc(C.titulo || "Nossa História")}</h2>
         ${capaFoto}
         <p class="capa-sub">${esc(C.subtitulo || "")}</p>
-        <span class="capa-dica">abra-me ♥</span>
       </div>`;
   }
 

@@ -4,7 +4,7 @@
 window.LIVRO = {
   // Capa
   titulo: "Nossa História",
-  subtitulo: "um livro só nosso",
+  subtitulo: "um livro com algumas recordações nossas",
 
   // Data em que vocês começaram (AAAA-MM-DD). Deixe "" para esconder o contador.
   dataInicio: "",
@@ -12,9 +12,9 @@ window.LIVRO = {
   // Carta de abertura (cada item vira um parágrafo)
   saudacao: "Meu amor,",
   carta: [
-    "Fiz este livro pra guardar um pedacinho de nós. Cada foto aqui é um momento em que eu fui feliz do seu lado — e são tantos que nem caberiam em página nenhuma.",
-    "Se um dia você duvidar de nós, se a insegurança bater ou a saudade apertar, abre este livro. Folheia devagar. Olha cada sorriso, cada careta, cada abraço.",
-    "Isso aqui não é sorte. É escolha. E todo dia, sem pensar duas vezes, eu escolho você."
+    "Fiz este livro pra guardar um pedacinho de nós. Cada foto aqui é um momento em que eu fui feliz do seu lado. Aqui vão algumas fotos nossas que eu quero guardar para sempre.",
+    "Se algum dia você estiver triste, com saudade, ou duvidar que eu te amo, veja todas essas fotos.",
+    "Isso não é sorte. A gente acredita que foi Papai do Céu que nos reuniu, ou a linha rosa. E todo dia, sem pensar duas vezes, eu escolho você."
   ],
   assinatura: "com todo o meu amor",
 
