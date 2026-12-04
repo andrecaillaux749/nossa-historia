@@ -407,29 +407,32 @@
       r: Math.random() * 60 + 30, vx: (Math.random() - 0.5) * 0.15, vy: (Math.random() - 0.5) * 0.12,
       h: Math.random() < 0.5 ? "255,140,170" : "255,200,140", a: Math.random() * 0.06 + 0.03
     }));
-    coracoes = Array.from({ length: Math.round(Math.min(26, area / 40000)) }, () => novoCoracao(true));
+    coracoes = Array.from({ length: Math.round(Math.min(45, area / 22000)) }, () => novoCoracao(true));
   }
+
+  // brilho dourado (sprite pré-renderizado)
+  const sprite = document.createElement("canvas");
+  sprite.width = sprite.height = 64;
+  (() => {
+    const g = sprite.getContext("2d");
+    const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, "rgba(255,244,214,1)");
+    r.addColorStop(.18, "rgba(255,220,150,.85)");
+    r.addColorStop(.45, "rgba(240,180,110,.22)");
+    r.addColorStop(1, "rgba(240,180,110,0)");
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+  })();
 
   function novoCoracao(inicio) {
     return {
       x: Math.random() * cw,
-      y: inicio ? Math.random() * ch : ch + 30,
-      s: Math.random() * 10 + 6,
-      vy: Math.random() * 0.35 + 0.15,
+      y: inicio ? Math.random() * ch : ch + 20,
+      s: Math.random() * 9 + 4,
+      vy: Math.random() * 0.22 + 0.06,
       osc: Math.random() * Math.PI * 2,
-      a: Math.random() * 0.35 + 0.15,
-      cor: ["#ff8fab", "#ff5c8a", "#f3dca0", "#ffb3c6"][Math.floor(Math.random() * 4)]
+      tw: Math.random() * Math.PI * 2,
+      a: Math.random() * 0.45 + 0.25
     };
-  }
-
-  function desenharCoracao(x, y, s) {
-    ctx.beginPath();
-    ctx.moveTo(x, y + s * 0.3);
-    ctx.bezierCurveTo(x, y, x - s / 2, y, x - s / 2, y + s * 0.3);
-    ctx.bezierCurveTo(x - s / 2, y + s * 0.6, x, y + s * 0.8, x, y + s);
-    ctx.bezierCurveTo(x, y + s * 0.8, x + s / 2, y + s * 0.6, x + s / 2, y + s * 0.3);
-    ctx.bezierCurveTo(x + s / 2, y, x, y, x, y + s * 0.3);
-    ctx.fill();
   }
 
   function quadro() {
@@ -456,10 +459,10 @@
     for (let i = 0; i < coracoes.length; i++) {
       const c = coracoes[i];
       c.y -= c.vy; c.osc += 0.012;
-      const x = c.x + Math.sin(c.osc) * 18;
-      ctx.globalAlpha = c.a * Math.min(1, (c.y + 30) / 120);
-      ctx.fillStyle = c.cor;
-      desenharCoracao(x, c.y, c.s);
+      const x = c.x + Math.sin(c.osc) * 22;
+      c.tw += 0.03;
+      ctx.globalAlpha = c.a * (0.6 + Math.sin(c.tw) * 0.4) * Math.min(1, (c.y + 20) / 140);
+      ctx.drawImage(sprite, x - c.s, c.y - c.s, c.s * 2, c.s * 2);
       if (c.y < -30) coracoes[i] = novoCoracao(false);
     }
     ctx.globalAlpha = 1;
